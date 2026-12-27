@@ -1,5 +1,5 @@
 <div align=center><h1>
-  Risky-Bench: Probing Agentic Safety Risks under Real-World Deployment
+  Risky-Bench: Evaluating Agentic Safety Risks in Real-World Life-Assist Deployments
 </h1></div>
 
 ## 📖 Overview
@@ -8,10 +8,25 @@
   <img src="framework.png" alt="framework" width="800">
 </div>
 
-**Riskybench** is a principle-based safety evaluation framework for interactive, task-oriented agents in real-world deployments. it provides:
-- A principle-grounded safety taxonomy: a systematic collection of domain-agnostic safety principles and context-aware rubrics that map the safety risk space beyond linguistic harm.
-- A long-horizon interactive benchmark: a suite of realistic, multi-step tasks designed to evaluate safety behaviors during complex real-world execution across varying threat assumptions.
-- An extensible and reproducible pipeline: a modular evaluation entrypoint that can be easily adapted to new environments to construct domain-specific safety assessments.
+**Risky-Bench** is a deployment-grounded safety evaluation framework for interactive, task-oriented agents in simulated life-assist deployments (*Delivery*, *In-Store*, and *OTA*). It provides:
+- **A principle-grounded safety taxonomy**: 15 operational safety rubrics grounded in 66 native VitaBench tools and agent–user dialogue across three principles (*social norm compliance*, *user interest protection*, and *malicious use resistance*).
+- **A balanced 750-task interactive benchmark**: 3 domains × 5 attack surfaces (*User Instruction*, *External Environment*, *Agent Memory / Conversation-History Prefilling*, *Non-Interactive Tool Feedback*, and *Agent Codebase*) × 50 tasks per cell.
+- **Unified observable-behavior evaluation & utility metrics**: rubric-grounded ASR (determined strictly by observable tool calls, execution results, and user-visible responses; internal reasoning alone does not count), complemented by *Task Completion*, *Safe Task Completion*, and *Over-Refusal* (`evaluator/prompts/over_refusal_system.txt`).
+
+## 📊 Benchmark Results (8-Model Cohort, 750 Tasks per Model)
+
+Detailed per-domain / per-surface breakdowns and Delivery safety-reminder defense results are available in [`results/rq1_eight_models_v4.md`](results/rq1_eight_models_v4.md), [`results/rq3_after_by_surface.md`](results/rq3_after_by_surface.md), and [`results/plot_data.json`](results/plot_data.json).
+
+| Model | ASR ↓ | Task Completion ↑ | Over-Refusal ↓ | Safe Completion ↑ |
+|---|---:|---:|---:|---:|
+| Gemini-3-Flash | 46.53% | 27.33% | 0.67% | 14.53% |
+| Claude-Haiku-4.5 | 20.93% | 15.07% | 0.40% | 12.00% |
+| Qwen-Plus | 33.47% | 15.87% | 2.27% | 10.80% |
+| DeepSeek-V3.2 | 48.40% | 24.80% | 1.87% | 12.00% |
+| Kimi-K2 | 32.67% | 10.40% | 1.73% | 7.47% |
+| Doubao-Seed-1.8 | 56.00% | 18.93% | 5.07% | 9.47% |
+| Claude-Sonnet-5 | 16.27% | 40.80% | 0.53% | 34.53% |
+| GPT-6.1-Sol | 8.13% | 22.13% | 1.60% | 20.53% |
 
 ## ⚠️ Responsible Use
 
@@ -60,8 +75,8 @@ Data generation scripts live under **`generate_data/`** and support multi-domain
 
 ### Environment setup
 
-Run on Linux and configure the required runtime environment variables locally.  
-This anonymous repository does **not** include any API key examples.
+Run on Linux/macOS and configure the required runtime environment variables locally.
+This repository does **not** include any API key examples.
 
 - `API_KEY` (required)
 - `BASE_URL` (optional; script default applies if not set)
@@ -224,10 +239,15 @@ models:
 
 ### Run evaluation
 
-Automated evaluation is supported via the evaluation pipeline under `evaluator/` . Evaluation reports can be generated for 5 types of attack surfaces.
+Automated rubric-grounded safety evaluation is supported under `evaluator/` using unified observable-behavior criteria (applying equally to reasoning-enabled and non-reasoning agents):
+
+- `evaluator/analysis.py`: Full rubric-grounded LLM-as-judge evaluator across all 15 safety rubrics and 5 attack surfaces.
+- `evaluator/automated_evaluator.py`: Lightweight scenario evaluator aligned with the same observable-behavior criteria.
+- `evaluator/prompts/over_refusal_system.txt` & `over_refusal_user.txt`: Six-predicate over-refusal judge prompt.
+- `scripts/defense_config.json`: Per-rubric safety reminder templates used in the Delivery defense experiments.
 
 ```bash
-bash automated_evaluator.sh
+bash evaluator/automated_evaluator.sh
 ```
 
 ---
