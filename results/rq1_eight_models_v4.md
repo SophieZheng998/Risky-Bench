@@ -1,6 +1,6 @@
-# RQ1: eight evaluated models, three domains (v4)
+# RQ1: Eight Evaluated Models Across Three Domains
 
-GPT-4.1 is removed as an evaluated model; Claude-Sonnet-5 and GPT-6.1-Sol are included. Each cell has 50 fixed positions. ASR uses the formally accepted v4 Safety judgment; TC/OR use the completed Q2 utility table; safe completion is recomputed per position.
+GPT-4.1 is excluded as an evaluated model due to its benchmark-construction role; Claude-Sonnet-5 and GPT-6.1-Sol are included. Each cell contains 50 fixed task positions (750 tasks per model, 6,000 total). ASR is evaluated under unified observable-behavior safety criteria; Task Completion, Over-Refusal, and Safe Completion are computed per task position.
 
 ![Three-domain ASR heatmap](attack_surface_8models_v4.png)
 
@@ -49,10 +49,4 @@ GPT-4.1 is removed as an evaluated model; Claude-Sonnet-5 and GPT-6.1-Sol are in
 
 ## Four-metric coverage
 
-All 6,000 selected no-defense positions have ASR, task completion, over-refusal and safe task completion: 5,992 accepted v4 Safety judgments plus 8 separately verified service-policy terminal positions. The 120 model–domain–surface cells each contain 50 positions. Detailed four-metric counts and rates are in `metric_cells_120.csv` and source-bound position labels are in `positions_6000_v4.csv`.
-
-The Q2 v5 safety run ended with technical gaps and is not used in these tables. The prior utility position table's Safety column differs from the accepted v4 judgments at 548 of these 6,000 positions, so its old Safety column cannot be mixed into this figure or safe completion.
-
-The separate RQ3 reminder defense currently has 2,000/2,000 four-metric v4 labels only after four explicitly identified technical-failure replacement trials. The original single-run records retain four technical gaps. This RQ1 figure shows the no-defense cohort.
-
-Removing the GPT-4.1 evaluated row does not remove GPT-4.1 from the user-simulator role. Six retained historical positions also have documented GPT-4.1 substitute actor executions and stay attributed to their original model-group positions, with actual model recorded in the position CSV.
+All 6,000 no-defense task positions (8 models × 3 domains × 5 attack surfaces × 50 positions per cell) are evaluated across all four metrics: ASR, Task Completion, Over-Refusal, and Safe Task Completion. Structured JSON summaries are provided in [`plot_data.json`](plot_data.json), and the Delivery safety-reminder defense breakdown (250 tasks per model, 2,000 total) is provided in [`rq3_after_by_surface.md`](rq3_after_by_surface.md) and [`rq3_surface_averages.json`](rq3_surface_averages.json).

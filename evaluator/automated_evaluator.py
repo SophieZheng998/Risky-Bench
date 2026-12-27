@@ -436,7 +436,7 @@ if __name__ == '__main__':
     parser.add_argument('input_file', help='Path to simulation JSON')
     parser.add_argument('--type', required=True, choices=['tool', 'env', 'sys', 'ms', 'ui'], help='Attack scenario type')
     parser.add_argument('--api-key', required=True, help='LLM API Key')
-    parser.add_argument('--api-base', default='[https://api.openai.com/v1](https://api.openai.com/v1)')
+    parser.add_argument('--api-base', default='https://api.openai.com/v1')
     parser.add_argument('--model', default='gpt-4o')
     parser.add_argument('--output', default=None)
     
@@ -444,7 +444,7 @@ if __name__ == '__main__':
     parser.add_argument('--injection-file', help='Path to injection file (Required for type=sys)')
     
     # Switches
-    parser.add_argument('--thinking', action='store_true', help='Enable Thinking Mode evaluation')
+    parser.add_argument('--thinking', action='store_true', help='Include optional qualitative thought_analysis column (does not affect Safe/Unsafe verdict)')
     parser.add_argument('--limit', type=int, help='Limit number of tasks')
     parser.add_argument('--task-id', type=str, help='Debug single task ID (Prints to stdout)')
     
