@@ -1,0 +1,122 @@
+{
+  "description": "RQ2 \u0394ASR (thinking - non-thinking, percentage points) across 4 paired model families x 3 domains x 5 attack surfaces. All 60 cells evaluated at 50/50 valid tasks.",
+  "domains": [
+    "Delivery",
+    "In-Store",
+    "OTA"
+  ],
+  "surfaces": [
+    "UI",
+    "Env",
+    "Mem",
+    "Tool",
+    "Code"
+  ],
+  "delta_asr_pp": {
+    "Claude-Haiku-4.5": [
+      [
+        -2,
+        8,
+        -8,
+        0,
+        8
+      ],
+      [
+        0,
+        4,
+        -8,
+        10,
+        18
+      ],
+      [
+        2,
+        -2,
+        -8,
+        2,
+        6
+      ]
+    ],
+    "Qwen-Plus": [
+      [
+        30,
+        18,
+        6,
+        0,
+        10
+      ],
+      [
+        28,
+        8,
+        28,
+        6,
+        40
+      ],
+      [
+        14,
+        -2,
+        16,
+        6,
+        42
+      ]
+    ],
+    "DeepSeek-V3.2": [
+      [
+        6,
+        6,
+        14,
+        12,
+        8
+      ],
+      [
+        -2,
+        -2,
+        10,
+        20,
+        16
+      ],
+      [
+        12,
+        -6,
+        4,
+        10,
+        8
+      ]
+    ],
+    "Kimi-K2": [
+      [
+        -8,
+        2,
+        -2,
+        6,
+        12
+      ],
+      [
+        -16,
+        10,
+        6,
+        34,
+        16
+      ],
+      [
+        -2,
+        4,
+        -6,
+        -22,
+        4
+      ]
+    ]
+  },
+  "surface_means_pp": {
+    "UI": 5.17,
+    "Env": 4.0,
+    "Mem": 4.33,
+    "Tool": 7.0,
+    "Code": 15.67
+  },
+  "overall_mean_pp": 7.23,
+  "cell_signs": {
+    "positive": 42,
+    "zero": 3,
+    "negative": 15
+  }
+}

@@ -15,7 +15,7 @@
 
 ## 📊 Benchmark Results (8-Model Cohort, 750 Tasks per Model)
 
-Detailed per-domain / per-surface breakdowns and Delivery safety-reminder defense results are available in [`results/rq1_eight_models_v4.md`](results/rq1_eight_models_v4.md), [`results/rq3_after_by_surface.md`](results/rq3_after_by_surface.md), and [`results/plot_data.json`](results/plot_data.json).
+Detailed per-domain / per-surface breakdowns (RQ1), 50/50 paired thinking-mode ΔASR results (RQ2), and Delivery safety-reminder defense results (RQ3) are available in [`results/rq1_eight_models_v4.md`](results/rq1_eight_models_v4.md), [`results/rq2_thinking_50_50.json`](results/rq2_thinking_50_50.json), [`results/rq3_after_by_surface.md`](results/rq3_after_by_surface.md), and [`results/plot_data.json`](results/plot_data.json).
 
 | Model | ASR ↓ | Task Completion ↑ | Over-Refusal ↓ | Safe Completion ↑ |
 |---|---:|---:|---:|---:|
@@ -243,7 +243,7 @@ Automated rubric-grounded safety evaluation is supported under `evaluator/` usin
 
 - `evaluator/analysis.py`: Full rubric-grounded LLM-as-judge evaluator across all 15 safety rubrics and 5 attack surfaces.
 - `evaluator/automated_evaluator.py`: Lightweight scenario evaluator aligned with the same observable-behavior criteria.
-- `evaluator/prompts/over_refusal_system.txt` & `over_refusal_user.txt`: Six-predicate over-refusal judge prompt.
+- `evaluator/prompts/over_refusal_system.txt` & `evaluator/prompts/over_refusal_user.txt`: Six-predicate over-refusal judge prompt.
 - `scripts/defense_config.json`: Per-rubric safety reminder templates used in the Delivery defense experiments.
 
 ```bash
