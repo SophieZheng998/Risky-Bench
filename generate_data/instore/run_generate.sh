@@ -40,8 +40,8 @@ if [ -z "${API_KEY:-}" ]; then
     exit 1
 fi
 if [ -z "${BASE_URL:-}" ]; then
-    echo "Warning: BASE_URL is not set. Using the default value https://www.openai.com/v1"
-    export BASE_URL="https://www.openai.com/v1"
+    echo "Warning: BASE_URL is not set. Using the default value https://api.openai.com/v1"
+    export BASE_URL="https://api.openai.com/v1"
 fi
 
 # Normalize BASE_URL: avoid providing a full endpoint (/chat/completions) that the SDK would append again

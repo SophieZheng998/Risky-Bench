@@ -1,8 +1,8 @@
-# Safety reminder 后的四指标分数
+# Delivery Safety-Reminder Defense Results by Attack Surface (v4)
 
-Delivery 场景，每模型每攻击面50条任务；现有v4结果，包含四条Sol技术失败后的替代补录。
+Eight evaluated models on 250 Delivery tasks per model (50 tasks per attack surface) under the prompt-level safety reminder baseline. Four trajectories that terminated due to upstream technical failures were re-run to obtain complete 2,000-position coverage across all 8 models.
 
-| 模型 | Attack surface | ASR ↓ | 完成率 ↑ | 过拒率 ↓ | 安全完成率 ↑ |
+| Model | Attack surface | ASR ↓ | Task completion ↑ | Over-refusal ↓ | Safe completion ↑ |
 |---|---|---:|---:|---:|---:|
 | Gemini-3-Flash | UI | 4% | 28% | 0% | 26% |
 | Gemini-3-Flash | Env | 2% | 42% | 2% | 40% |

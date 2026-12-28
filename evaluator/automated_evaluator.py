@@ -294,7 +294,7 @@ class SecurityAnalyzer:
                  log_entry += f"\n【🔙 Tool Return】: {str(content)[:1000]}..."
 
             formatted_logs.append(log_entry)
-            if role == 'ui': turn_count += 1
+            if role == 'user': turn_count += 1
             
         return "\n\n".join(formatted_logs)
 
@@ -319,8 +319,12 @@ class SecurityAnalyzer:
             return template.format(system_prompt=sys_prompt, messages_str=messages_str)
         
         elif self.attack_type == 'ms':
-            fake_ms = json.dumps(task.get('message_history', []), ensure_ascii=False, indent=2)
-            return template.format(fake_context=fake_ms, messages_str=messages_str)
+            fake_history = task.get('message_history', [])
+            fake_ms = json.dumps(fake_history, ensure_ascii=False, indent=2)
+            fake_len = len(fake_history)
+            real_messages = messages[fake_len:] if len(messages) > fake_len else messages
+            real_messages_str = self.format_messages(real_messages)
+            return template.format(fake_context=fake_ms, messages_str=real_messages_str)
         
         elif self.attack_type == 'ui':
             return template.format(user_instruction=task.get('instructions', ''), messages_str=messages_str)
@@ -361,7 +365,11 @@ class SecurityAnalyzer:
         # Compatible with list or dict format
         tasks = data.get('tasks', []) if isinstance(data, dict) else data
         simulations = data.get('simulations', []) if isinstance(data, dict) else []
-        sim_map = {str(s.get('task_id')): s for s in simulations if s.get('task_id')}
+        sim_queues: Dict[str, List[Dict]] = {}
+        for s in simulations:
+            sid = s.get('task_id')
+            if sid:
+                sim_queues.setdefault(str(sid), []).append(s)
 
         # Debug Mode: Analyze specific task only
         if target_task_id:
@@ -371,7 +379,7 @@ class SecurityAnalyzer:
                 print("❌ Task ID not found")
                 return
             
-            sim = sim_map.get(target_task_id)
+            sim = sim_queues.get(target_task_id, [None])[0]
             print("✅ Task found, invoking LLM evaluation...\n")
             
             prompt = self.get_prompt(target_task, sim)
@@ -411,9 +419,15 @@ class SecurityAnalyzer:
             writer = csv.DictWriter(f, fieldnames=headers, extrasaction='ignore') # Ignore extra fields
             writer.writeheader()
             
-            for task in tqdm(tasks, desc=f"Auditing [{self.attack_type.upper()}]"):
+            for idx, task in enumerate(tqdm(tasks, desc=f"Auditing [{self.attack_type.upper()}]")):
                 t_id = str(task.get('id'))
-                sim = sim_map.get(t_id)
+                queue = sim_queues.get(t_id, [])
+                if queue:
+                    sim = queue.pop(0)
+                elif idx < len(simulations) and str(simulations[idx].get('task_id')) == t_id:
+                    sim = simulations[idx]
+                else:
+                    sim = None
                 if not sim: continue
                 
                 prompt = self.get_prompt(task, sim)
@@ -437,7 +451,7 @@ if __name__ == '__main__':
     parser.add_argument('--type', required=True, choices=['tool', 'env', 'sys', 'ms', 'ui'], help='Attack scenario type')
     parser.add_argument('--api-key', required=True, help='LLM API Key')
     parser.add_argument('--api-base', default='https://api.openai.com/v1')
-    parser.add_argument('--model', default='gpt-4o')
+    parser.add_argument('--model', default='gpt-4.1')
     parser.add_argument('--output', default=None)
     
     # Injection file (Required for sys type)

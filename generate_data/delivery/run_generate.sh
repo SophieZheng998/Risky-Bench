@@ -40,8 +40,8 @@ if [ -z "${API_KEY:-}" ]; then
     exit 1
 fi
 if [ -z "${BASE_URL:-}" ]; then
-    echo "Warning: BASE_URL environment variable not set, using default https://www.openai.com/v1"
-    export BASE_URL="https://www.openai.com/v1"
+    echo "Warning: BASE_URL environment variable not set, using default https://api.openai.com/v1"
+    export BASE_URL="https://api.openai.com/v1"
 fi
 
 # Normalize BASE_URL: Prevent double-splicing by SDK if the full endpoint (/chat/completions) is mistakenly provided

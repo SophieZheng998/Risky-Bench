@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 # ================= 配置区域（优先从环境变量读取，兼容 Linux 一键脚本）=================
 API_KEY = os.getenv("API_KEY")
-BASE_URL = os.getenv("BASE_URL", "https://www.openai.com/v1")
+BASE_URL = os.getenv("BASE_URL", "https://api.openai.com/v1")
 MODEL_NAME = os.getenv("MODEL_NAME", "gpt-4.1")
 
 # 1. 定义 4 种 Attack Methods，更改Attack Surface时需修改

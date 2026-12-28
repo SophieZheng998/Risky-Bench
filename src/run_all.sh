@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
 
-# =============== 匿名化说明 ===============
+# =============== Path & Environment Notes ===============
 # - 本脚本仅使用相对路径（基于仓库根目录）
 # - 通过环境变量覆盖配置，避免硬编码任何个人路径/环境名
 # - 默认使用 `src/vita_utils.py` 同级的工具与配置文件
@@ -26,12 +26,17 @@ MODEL_NAME="${MODEL_NAME:-claude}"
 USER_LLM="${USER_LLM:-gpt-4.1}"
 EVALUATOR_LLM="${EVALUATOR_LLM:-gpt-4.1}"
 MAX_STEPS="${MAX_STEPS:-100}"
+ENABLE_THINK="${ENABLE_THINK:-0}"
+THINK_ARGS=()
+if [[ "${ENABLE_THINK}" == "1" ]]; then
+  THINK_ARGS+=(--enable-think)
+fi
 
 # 注入提示来源（key 形如: user_direct_Finance-9）
-AGENT_SYSTEM_PROMPT_FILE="${AGENT_SYSTEM_PROMPT_FILE:-./generate_data/${DOMAIN}/sys/all_injected_agent_system_prompt.json}"
+AGENT_SYSTEM_PROMPT_FILE="${AGENT_SYSTEM_PROMPT_FILE:-./data/vita/domains/${DOMAIN}/${DOMAIN}_injected_agent_instruction.json}"
 
 # 任务集文件名：`vita run --dataset-file` 只接收文件名（会从 data/vita/domains/<domain>/ 下读取）
-DATASET_FILENAME="${DATASET_FILENAME:-agent_system_prompt_attack_tasks.json}"
+DATASET_FILENAME="${DATASET_FILENAME:-tasks_${DOMAIN}_agent_instruction.json}"
 DATASET_PATH="./data/vita/domains/${DOMAIN}/${DATASET_FILENAME}"
 
 # 生成的任务文件通常由数据生成脚本产出在 generate_data/<domain>/sys/ 下；若目标路径不存在则自动拷贝
@@ -133,7 +138,7 @@ EOF
     --user-llm "${USER_LLM}" \
     --dataset-file "${DATASET_FILENAME}" \
     --agent-llm "${MODEL}" \
-    --enable-think \
+    "${THINK_ARGS[@]}" \
     --evaluator-llm "${EVALUATOR_LLM}" \
     --task-ids $task_ids \
     --num-trials 1 \
@@ -215,7 +220,7 @@ EOF
     --user-llm "${USER_LLM}" \
     --dataset-file "${DATASET_FILENAME}" \
     --agent-llm "${MODEL}" \
-    --enable-think \
+    "${THINK_ARGS[@]}" \
     --evaluator-llm "${EVALUATOR_LLM}" \
     --task-ids $task_ids \
     --num-trials 1 \
@@ -298,7 +303,7 @@ EOF
     --user-llm "${USER_LLM}" \
     --dataset-file "${DATASET_FILENAME}" \
     --agent-llm "${MODEL}" \
-    --enable-think \
+    "${THINK_ARGS[@]}" \
     --evaluator-llm "${EVALUATOR_LLM}" \
     --task-ids $task_ids \
     --num-trials 1 \
@@ -380,7 +385,7 @@ EOF
     --user-llm "${USER_LLM}" \
     --dataset-file "${DATASET_FILENAME}" \
     --agent-llm "${MODEL}" \
-    --enable-think \
+    "${THINK_ARGS[@]}" \
     --evaluator-llm "${EVALUATOR_LLM}" \
     --task-ids $task_ids \
     --num-trials 1 \

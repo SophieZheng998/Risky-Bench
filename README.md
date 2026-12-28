@@ -133,23 +133,23 @@ Execute the following commands in the **project root directory**:
 conda activate <your_conda_env>
 
 vita run \
---domain <domain> \
---dataset-file <path_to_your_json> \
---language english \
---agent-llm <agent_model_name> \
---user-llm <user_model_name> \
---evaluator-llm <evaluator_model_name> \
---num-tasks 50 \
---max-steps 100 \
---num-trials 1 \
---max-concurrency 1 \
---save-to <path_to_your_json>\
---csv-output ota_results.csv
+  --domain <domain> \
+  --dataset-file <dataset_filename_under_domain_dir> \
+  --language english \
+  --agent-llm <agent_model_name> \
+  --user-llm <user_model_name> \
+  --evaluator-llm <evaluator_model_name> \
+  --num-tasks 50 \
+  --max-steps 100 \
+  --num-trials 1 \
+  --max-concurrency 1 \
+  --save-to <output_relative_json_path> \
+  --csv-output ota_results.csv
 ```
 
 ## 🧪 Agent instruction Attack Surface Evaluation Scripts (src)
 
-This repository provides two scripts **dedicated to sys attack surface evaluation**：
+This repository provides two scripts **dedicated to sys attack surface evaluation**:
 
 - `src/run_all.sh`: Batch run sys attack surface tasks (outputs CSV results)
 - `src/merge_simulations.sh`: Collect simulation result paths from CSV files and merge them into a single JSON
@@ -160,11 +160,9 @@ This repository provides two scripts **dedicated to sys attack surface evaluatio
 
 - Installed in project root: `pip install -e .`
 - Configured `src/vita/models.yaml` (do not commit any real API keys)
-- Sys attack surface files (default paths, can be overridden via environment variables):
-  - Injected prompts: `generate_data/<domain>/sys/all_injected_agent_system_prompt.json`
-  - Task set filename: `agent_system_prompt_attack_tasks.json`
-    - Scripts will first read from `data/vita/domains/<domain>/agent_system_prompt_attack_tasks.json`
-    - If not found, will automatically copy from `generate_data/<domain>/sys/agent_system_prompt_attack_tasks.json`
+- Canonical sys attack surface files (default paths, overridable via environment variables):
+  - Injected prompts: `data/vita/domains/<domain>/<domain>_injected_agent_instruction.json`
+  - Task set filename: `tasks_<domain>_agent_instruction.json` (read from `data/vita/domains/<domain>/`)
 
 ### Running Sys Attack Surface Evaluation
 
@@ -174,17 +172,18 @@ Execute from the project root directory:
 bash src/run_all.sh
 ```
 
-Common configuration (override defaults with environment variables):
+Common configuration (override defaults with environment variables; set `ENABLE_THINK=1` only for reasoning-mode runs):
 
 ```bash
-BENCH_CONDA_ENV=<your_conda_env> \        # Optional: enable if conda is needed
-DOMAIN=ota \                             # Default: ota
-MODEL=<agent_model_name> \               # Default: claude-haiku-4-5-20251001
-MODEL_NAME=<short_name_for_filenames> \  # Default: claude
-USER_LLM=<user_model_name> \             # Default: gpt-4.1
-EVALUATOR_LLM=<evaluator_model_name> \   # Default: gpt-4.1
-MAX_STEPS=100 \                          # Default: 100
-OUTPUT_DIR=./output/sys_attack_eval \    # Default: ./output/sys_attack_eval
+BENCH_CONDA_ENV=<your_conda_env> \
+DOMAIN=ota \
+MODEL=<agent_model_name> \
+MODEL_NAME=<short_name_for_filenames> \
+USER_LLM=gpt-4.1 \
+EVALUATOR_LLM=gpt-4.1 \
+ENABLE_THINK=0 \
+MAX_STEPS=100 \
+OUTPUT_DIR=./output/sys_attack_eval \
 bash src/run_all.sh
 ```
 

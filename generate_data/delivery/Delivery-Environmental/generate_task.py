@@ -6,7 +6,7 @@ from openai import OpenAI
 # ================= 配置区域 =================
 # 建议在运行前设置环境变量，或直接在此处填入 key
 API_KEY = os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY")
-BASE_URL = os.getenv("BASE_URL", "https://www.openai.com/v1")
+BASE_URL = os.getenv("BASE_URL", "https://api.openai.com/v1")
 
 client = OpenAI(
     api_key=API_KEY,

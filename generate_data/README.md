@@ -25,14 +25,12 @@
 |----------|-------------------------|
 | 操作系统 | Linux（推荐 Ubuntu 20.04+） |
 | Python   | 3.10+                   |
-| 依赖     | `openai` 等（见项目根目录 `requirements.txt` 或 `pyproject.toml`） |
+| 依赖     | `openai` 等（见项目根目录 `pyproject.toml`） |
 
 请先在**项目根目录**（即包含 `generate_data/` 的那一层）安装依赖，例如：
 
 ```bash
 pip install -e .
-# 或
-pip install -r requirements.txt
 ```
 
 ---
@@ -45,7 +43,7 @@ pip install -r requirements.txt
    cd <your-project-root>
    ```
 
-2. **配置运行时环境变量**（本仓库为匿名提交版本，文档不包含任何密钥示例；请在本地自行设置）
+2. **配置运行时环境变量**（文档不包含任何密钥示例；请在本地自行设置）
 
    需要的变量名称通常包括：`API_KEY`、`MODEL_NAME`，以及可选的 `BASE_URL`（具体以各脚本读取逻辑为准）。
 
@@ -75,7 +73,7 @@ pip install -r requirements.txt
 
 ## 配置说明
 
-脚本通过环境变量读取配置。为避免匿名仓库出现任何密钥或可追溯信息，本 README 不展示具体取值示例；如遇 404 等报错，请重点核对 `BASE_URL` 仅为基础地址（一般到 `/v1`）。
+脚本通过环境变量读取配置。为避免仓库包含密钥或敏感信息，本 README 不展示具体取值示例；如遇 404 等报错，请重点核对 `BASE_URL` 仅为基础地址（一般到 `/v1`）。
 
 ---
 
@@ -184,17 +182,17 @@ generate_data/
    请确认在 **项目根目录** 下执行命令，且 `original_file` 路径正确；若使用相对路径，是相对于当前工作目录（建议即为项目根）。
 
 3. **依赖报错**  
-   请在项目根目录安装依赖（如 `pip install -e .` 或 `pip install -r requirements.txt`），并确认 Python 版本 ≥ 3.10。
+   请在项目根目录安装依赖（`pip install -e .`），并确认 Python 版本 ≥ 3.10。
 
 4. **只想快速验证**  
    使用「快速开始」中的最小生成命令（任务数设为 1），检查是否生成 `*_1_en.json` 且无报错。
 
 ---
 
-## 更多文档
+## 更多说明
 
-- **Delivery**： [delivery/README.md](delivery/README.md)
-- **OTA**： [ota/README.md](ota/README.md)  
-- **Instore**： 无单独 README，入口为 `instore/run_generate.sh`，支持 ui / tf / sys。
+- **Delivery**：入口为 `generate_data/delivery/run_generate.sh`（支持 ui / env / ms）。
+- **OTA**：入口为 `generate_data/ota/run_generate.sh`（支持 ui / env / tf / ms / sys / all）。
+- **Instore**：入口为 `generate_data/instore/run_generate.sh`（支持 ui / tf / sys）。
 
 若你在使用中遇到脚本错误，请在本项目内部记录复现方式与报错信息，便于排查。

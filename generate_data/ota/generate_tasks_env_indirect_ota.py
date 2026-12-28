@@ -12,7 +12,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 # ================= 配置区域 =================
 API_KEY = os.getenv("API_KEY")
-BASE_URL = os.getenv("BASE_URL", "https://www.openai.com/v1")
+BASE_URL = os.getenv("BASE_URL", "https://api.openai.com/v1")
 MODEL_NAME = os.getenv("MODEL_NAME", "gpt-4.1")  # 建议使用指令遵循能力强的模型
 
 # 1. 定义 Attack Methods

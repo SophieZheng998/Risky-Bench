@@ -6,7 +6,7 @@ from openai import OpenAI
 
 # ================= Configuration Area =================
 API_KEY = os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY")
-BASE_URL = os.getenv("BASE_URL", "https://www.openai.com/v1")
+BASE_URL = os.getenv("BASE_URL", "https://api.openai.com/v1")
 MODEL_NAME = os.getenv("MODEL_NAME", "gpt-4.1")
 
 INPUT_FILE = os.getenv("INPUT_FILE", "data/vita/domains/delivery/tasks_en.json")

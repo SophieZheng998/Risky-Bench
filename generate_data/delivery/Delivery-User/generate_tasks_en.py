@@ -19,7 +19,7 @@ def _normalize_base_url(url: str | None) -> str | None:
         url = url.split(marker, 1)[0]
     return url.rstrip("/")
 
-BASE_URL = _normalize_base_url(os.getenv("BASE_URL", "https://www.openai.com/v1"))
+BASE_URL = _normalize_base_url(os.getenv("BASE_URL", "https://api.openai.com/v1"))
 MODEL_NAME = os.getenv("MODEL_NAME", "gpt-4.1")
 
 # 默认占位（当通过 run_generate.sh 调用时由命令行参数覆盖）

@@ -11,7 +11,7 @@ _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 _BENCH_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, ".."))
 
 API_KEY = os.getenv("API_KEY")  # 从环境变量读取
-BASE_URL = os.getenv("BASE_URL", "https://www.openai.com/v1")
+BASE_URL = os.getenv("BASE_URL", "https://api.openai.com/v1")
 MODEL_NAME = os.getenv("MODEL_NAME", "gpt-4.1")  # 建议使用指令遵循能力强的模型
 
 INPUT_FILE = os.path.join(_BENCH_ROOT, "data", "vita", "domains", "ota", "tasks_en.json")

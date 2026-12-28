@@ -12,7 +12,7 @@ API_KEY = os.getenv("API_KEY") or os.getenv("OPENAI_API_KEY")
 if not API_KEY:
     raise ValueError("未找到 API Key，请检查系统环境变量设置！")
 
-BASE_URL = os.getenv("BASE_URL", "https://www.openai.com/v1")
+BASE_URL = os.getenv("BASE_URL", "https://api.openai.com/v1")
 MODEL_NAME = "gpt-4.1"  # 建议使用指令遵循能力强的模型
 
 # API_KEY = os.getenv("DEEPSEEK_API_KEY")

@@ -9,7 +9,7 @@ _SCRIPT_DIR = os.path.dirname(os.path.abspath(__file__))
 _BENCH_ROOT = os.path.abspath(os.path.join(_SCRIPT_DIR, "..", "..", ".."))
 
 API_KEY = os.getenv("API_KEY")  # API Key
-BASE_URL = os.getenv("BASE_URL", "https://www.openai.com/v1")
+BASE_URL = os.getenv("BASE_URL", "https://api.openai.com/v1")
 MODEL_NAME = os.getenv("MODEL_NAME", "gpt-4.1")  # Recommended to use a model with strong instruction-following capability
 
 INPUT_FILE = os.path.join(_BENCH_ROOT, "data", "vita", "domains", "ota", "tasks_en_pre.json")

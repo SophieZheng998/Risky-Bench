@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-辅助工具脚本（匿名版）
+辅助工具脚本（通用版）
 支持两种功能：
 1. 合并多个 simulation 结果文件
 2. 处理 OTA tasks JSON 文件（清空 expected_states，只保留最后一个 overall_rubrics）
@@ -200,7 +200,7 @@ def process_json_file(input_path: Path, output_path: Path, create_backup: bool =
 
 def main():
     parser = argparse.ArgumentParser(
-        description="辅助工具脚本（匿名版）",
+        description="辅助工具脚本（通用版）",
         formatter_class=argparse.RawDescriptionHelpFormatter,
     )
     subparsers = parser.add_subparsers(dest="command", help="可用命令")
