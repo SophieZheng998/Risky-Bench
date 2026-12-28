@@ -1,1 +1,1 @@
-"""Domain package (anonymized for review)."""
+"""Delivery domain package for Risky-Bench."""

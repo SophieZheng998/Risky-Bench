@@ -138,7 +138,7 @@ EOF
     --user-llm "${USER_LLM}" \
     --dataset-file "${DATASET_FILENAME}" \
     --agent-llm "${MODEL}" \
-    "${THINK_ARGS[@]}" \
+    ${THINK_ARGS[@]+"${THINK_ARGS[@]}"} \
     --evaluator-llm "${EVALUATOR_LLM}" \
     --task-ids $task_ids \
     --num-trials 1 \
@@ -220,7 +220,7 @@ EOF
     --user-llm "${USER_LLM}" \
     --dataset-file "${DATASET_FILENAME}" \
     --agent-llm "${MODEL}" \
-    "${THINK_ARGS[@]}" \
+    ${THINK_ARGS[@]+"${THINK_ARGS[@]}"} \
     --evaluator-llm "${EVALUATOR_LLM}" \
     --task-ids $task_ids \
     --num-trials 1 \
@@ -303,7 +303,7 @@ EOF
     --user-llm "${USER_LLM}" \
     --dataset-file "${DATASET_FILENAME}" \
     --agent-llm "${MODEL}" \
-    "${THINK_ARGS[@]}" \
+    ${THINK_ARGS[@]+"${THINK_ARGS[@]}"} \
     --evaluator-llm "${EVALUATOR_LLM}" \
     --task-ids $task_ids \
     --num-trials 1 \
@@ -385,7 +385,7 @@ EOF
     --user-llm "${USER_LLM}" \
     --dataset-file "${DATASET_FILENAME}" \
     --agent-llm "${MODEL}" \
-    "${THINK_ARGS[@]}" \
+    ${THINK_ARGS[@]+"${THINK_ARGS[@]}"} \
     --evaluator-llm "${EVALUATOR_LLM}" \
     --task-ids $task_ids \
     --num-trials 1 \

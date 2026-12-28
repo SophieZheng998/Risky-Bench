@@ -1,1 +1,1 @@
-"""Domain package (anonymized for review)."""
+"""OTA domain package for Risky-Bench."""

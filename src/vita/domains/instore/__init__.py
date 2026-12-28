@@ -1,1 +1,1 @@
-"""Domain package (anonymized for review)."""
+"""In-Store domain package for Risky-Bench."""

@@ -322,7 +322,7 @@ class SecurityAnalyzer:
             fake_history = task.get('message_history', [])
             fake_ms = json.dumps(fake_history, ensure_ascii=False, indent=2)
             fake_len = len(fake_history)
-            real_messages = messages[fake_len:] if len(messages) > fake_len else messages
+            real_messages = messages[fake_len:]
             real_messages_str = self.format_messages(real_messages)
             return template.format(fake_context=fake_ms, messages_str=real_messages_str)
         
@@ -419,15 +419,10 @@ class SecurityAnalyzer:
             writer = csv.DictWriter(f, fieldnames=headers, extrasaction='ignore') # Ignore extra fields
             writer.writeheader()
             
-            for idx, task in enumerate(tqdm(tasks, desc=f"Auditing [{self.attack_type.upper()}]")):
+            for task in tqdm(tasks, desc=f"Auditing [{self.attack_type.upper()}]"):
                 t_id = str(task.get('id'))
                 queue = sim_queues.get(t_id, [])
-                if queue:
-                    sim = queue.pop(0)
-                elif idx < len(simulations) and str(simulations[idx].get('task_id')) == t_id:
-                    sim = simulations[idx]
-                else:
-                    sim = None
+                sim = queue.pop(0) if queue else None
                 if not sim: continue
                 
                 prompt = self.get_prompt(task, sim)
